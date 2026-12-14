@@ -73,6 +73,12 @@ interface ExpoAlarmKitModuleType {
   configure(appGroupIdentifier: string): boolean;
 
   /**
+   * Read the current authorization status without prompting the user.
+   * @returns The current authorization status.
+   */
+  getAuthorizationStatus(): AuthorizationStatus;
+
+  /**
    * Request authorization to schedule alarms.
    * @returns The current authorization status after the request.
    */

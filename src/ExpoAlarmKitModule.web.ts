@@ -51,6 +51,11 @@ class ExpoAlarmKitModule extends NativeModule {
     return false;
   }
 
+  getAuthorizationStatus(): AuthorizationStatus {
+    console.warn('ExpoAlarmKit.getAuthorizationStatus is not supported on web');
+    return 'notDetermined';
+  }
+
   async requestAuthorization(): Promise<AuthorizationStatus> {
     console.warn('ExpoAlarmKit.requestAuthorization is not supported on web');
     return 'notDetermined';

@@ -30,6 +30,16 @@ export function configure(appGroupIdentifier: string): boolean {
 }
 
 /**
+ * Read the current authorization status without prompting the user.
+ * Use this to check whether alarms are allowed; use `requestAuthorization`
+ * only where showing the system prompt is intended.
+ * @returns The current authorization status.
+ */
+export function getAuthorizationStatus(): AuthorizationStatus {
+  return ExpoAlarmKitModule.getAuthorizationStatus();
+}
+
+/**
  * Request authorization to schedule alarms.
  * On first call, this will prompt the user for permission.
  * @returns The current authorization status.
@@ -374,6 +384,7 @@ export async function measureAlarmCapacity(limit: number = 500): Promise<AlarmCa
 // Default export object for namespace-style usage
 const ExpoAlarmKit = {
   configure,
+  getAuthorizationStatus,
   requestAuthorization,
   generateUUID,
   scheduleAlarm,

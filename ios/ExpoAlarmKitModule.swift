@@ -767,6 +767,21 @@ public class ExpoAlarmKitModule: Module {
             }
         }
         
+        // MARK: - Authorization Status
+        // Reads the current state without ever showing the permission prompt.
+        Function("getAuthorizationStatus") { () -> String in
+            switch AlarmManager.shared.authorizationState {
+            case .authorized:
+                return "authorized"
+            case .denied:
+                return "denied"
+            case .notDetermined:
+                return "notDetermined"
+            @unknown default:
+                return "notDetermined"
+            }
+        }
+
         // MARK: - Request Authorization
         AsyncFunction("requestAuthorization") { () -> String in
             let status = AlarmManager.shared.authorizationState
